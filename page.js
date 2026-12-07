@@ -57,7 +57,7 @@ function artistCard(artist, artistIndex) {
   const thumb = first && thumbnail(first);
   return `<a class="card" href="${profilePath(artistIndex)}" aria-label="${escapeText(artist.name)} 작가 프로필 보기">
     ${thumb ? `<div class="artframe" style="--focal:${escapeText(first.cardFocus || '50% 50%')}">${image(thumb, 'thumb', first.title, true)}</div>` : ''}
-    <div class="cardtext">${image(artist.portraitThumb || artist.portrait, 'avatar', '', true)}<div class="cardbio">
+    <div class="cardtext">${artist.portraitThumb || artist.portrait ? `<span class="card-portrait">${image(artist.portraitThumb || artist.portrait, '', '', true)}</span>` : ''}<div class="cardbio">
     <strong>${escapeText(artist.name)}</strong>${artist.motto ? `<span class="card-motto">${escapeText(artist.motto)}</span>` : ''}
     </div></div></a>`;
 }
