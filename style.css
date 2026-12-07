@@ -21,13 +21,15 @@
 }
 .cardbio strong,.card-motto{position:absolute;left:6.85cqw}
 .cardbio strong{top:3.7cqw;right:33cqw;font-size:clamp(17px,5.65cqw,30px);font-weight:600;line-height:1.25;letter-spacing:-.035em}
-.card-motto{top:14.4cqw;right:6.85cqw;font-size:clamp(14px,4.04cqw,20px);line-height:1.45;white-space:nowrap;color:#454940}
+.card-motto{top:14.4cqw;right:6.85cqw;font-size:clamp(14px,4.04cqw,20px);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#454940}
+@media(max-width:359px){.card-motto{font-size:clamp(12px,4.35cqw,14px)}}
 .profile-sidebar{container-type:inline-size}
 .profile-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:193px;padding:25px clamp(12px,4.65cqw,21px) 12px;border-radius:20px;background:#fff;box-shadow:0 2px 6px #20251c0d,0 6px 22px #20251c0c}
 .profile-identity{display:flex;gap:clamp(9px,3.5cqw,16px);align-items:center}
-.profile-identity .avatar{width:clamp(52px,calc(45cqw - 87px),86px);height:auto;aspect-ratio:1;border-radius:50%}
+.profile-identity > div{min-width:0}
+.profile-identity .avatar{flex:none;width:clamp(52px,calc(45cqw - 87px),86px);height:auto;aspect-ratio:1;border-radius:50%}
 .profile-identity h1{font-size:clamp(23px,7.4cqw,32px);line-height:1.2;letter-spacing:-.04em}
-.profile-motto p{margin:5px 0 0;font-size:clamp(13px,3.8cqw,16px);line-height:1.5;letter-spacing:-.025em;white-space:nowrap}
+.profile-motto p{margin:5px 0 0;font-size:clamp(13px,3.8cqw,16px);line-height:1.5;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
 .profile-card-action{align-self:flex-end;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 1px 0 6px;color:#353c45;font-size:15px;font-weight:600}
 .profile-card-action::before{content:"";width:18px;height:18px;background:url("assets/ttogttog-symbol.png") center / contain no-repeat}
 .profile-card-action::after,.profile-identity h1::after{width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
@@ -38,13 +40,15 @@
 .artist-detail .artist-works{min-width:0}
 .artist-detail .piece img{width:auto;height:auto;max-width:100%;max-height:min(64svh,560px);object-fit:contain}
 .artist-works:focus:not(:focus-visible){outline:none}
-@media(min-width:900px) and (min-height:380px){
+@media(min-width:900px) and (min-height:520px){
  body.artist-view{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
  body.artist-view>footer{display:none}
  body.artist-view main{min-height:0}
  body.artist-view #details{height:100%;min-height:0}
  .detail.artist-detail{height:100%;display:grid;container-type:inline-size;grid-template-columns:minmax(345px,.88fr) minmax(0,1.65fr);gap:clamp(24px,4vw,64px);padding:0}
- .profile-sidebar{width:clamp(345px,35.3125cqw,452px);padding-top:32px}
+ .profile-sidebar{width:clamp(345px,35.3125cqw,452px);min-height:0;padding:32px 0;display:flex;flex-direction:column;align-items:flex-start}
+ .profile-sidebar .profile-card{width:100%;flex:none}
+ .profile-sidebar .artist-bio{min-height:0;overflow-y:auto;scrollbar-width:thin}
  .profile-sidebar .back{margin-bottom:39px}
  /* Keep the native gutter width on the shell while the pane's own scrollbar is hidden. */
  .works-viewport{min-height:0;min-width:0;overflow:hidden;scrollbar-gutter:stable}
@@ -52,7 +56,7 @@
  .artist-detail .artist-works::-webkit-scrollbar{display:none}
  .artist-detail .artist-works:focus-visible{outline:2px solid #606c58;outline-offset:-2px}
 }
-@media(max-width:899px),(max-height:379px){
+@media(max-width:899px),(max-height:519px){
  .profile-sidebar{margin-bottom:24px}
  .profile-card{min-height:145px;padding-block:20px;justify-content:center}
  .profile-identity h1{display:flex;gap:9px;align-items:center}
@@ -163,7 +167,7 @@
 .work-meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:11px 0 0;color:#41463f;font-size:16px;line-height:1.6}
 .work-meta dt{color:#62685e}.work-meta dd{margin:0}
 .work-credit{margin-top:7px}
-.artist-bio{white-space:pre-line}
+.artist-bio{margin:24px 0 0;font-size:16px;line-height:1.8;color:#41453e;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .cardlink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 
 .detail article .work-summary{margin-top:12px;line-height:1.75}

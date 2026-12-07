@@ -155,7 +155,7 @@ function detailWork(artist, work) {
 }
 let current='',positions=new Map;
 const panePositions = new Map();
-const splitProfile = matchMedia('(min-width: 900px) and (min-height: 380px)');
+const splitProfile = matchMedia('(min-width: 900px) and (min-height: 520px)');
 function currentSection(){let pos=window.scrollY+Math.min(window.innerHeight*.33,220);let id='home';for(let key of sectionIds){const el=document.getElementById(key);if(el.getBoundingClientRect().top+window.scrollY<=pos)id=key}if(window.scrollY>0&&Math.ceil(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-1)id='journal';return id}
 function active(key){document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 history.scrollRestoration='manual';
