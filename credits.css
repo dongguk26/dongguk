@@ -1,3 +1,7 @@
+.people-section {
+  --credit-font-size: clamp(19px, 1.65vw, 24px);
+}
+
 .faculty-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -70,7 +74,7 @@
 
 .faculty-info strong {
   color: #292b26;
-  font-size: clamp(19px, 1.65vw, 24px);
+  font-size: var(--credit-font-size);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -.035em;
@@ -84,7 +88,7 @@
   gap: clamp(12px, 1.5vw, 22px);
   padding-top: clamp(22px, 2.2vw, 32px);
   color: #40423a;
-  font-size: clamp(16px, 1.45vw, 19px);
+  font-size: var(--credit-font-size);
   line-height: 1.45;
   letter-spacing: -.025em;
 }
@@ -100,14 +104,14 @@
   .faculty-portrait { width: 44px; }
   .faculty-info { gap: 2px; }
   .faculty-info span { font-size: 12px; }
-  .faculty-info strong { font-size: 18px; }
+  .people-section { --credit-font-size: 18px; }
 }
 
 @media (max-width: 359px) {
   .faculty-list { column-gap: 12px; padding-inline: 12px; }
   .faculty-list li { gap: 7px; }
   .faculty-portrait { width: 38px; }
-  .faculty-info strong { font-size: 17px; }
+  .people-section { --credit-font-size: 17px; }
   .people-section .sponsor { gap: 8px; }
   .people-section .sponsor img { width: 82px; }
 }
