@@ -1,6 +1,7 @@
 const ARTISTS = [
   {
     "name": "강연우",
+    "cardUrl": "https://app.ttogttog.net/4546914b334ccc54bd583c80033dc237",
     "portrait": "assets/catalog/portrait-01.webp",
     "works": [
       {
@@ -41,6 +42,7 @@ const ARTISTS = [
   },
   {
     "name": "김송은",
+    "cardUrl": "https://app.ttogttog.net/41d4755cf28ff2aaa1a3828a8456b0c8",
     "portrait": "assets/catalog/portrait-02.webp",
     "works": [
       {
@@ -82,6 +84,7 @@ const ARTISTS = [
   },
   {
     "name": "김주영",
+    "cardUrl": "https://app.ttogttog.net/42e8eaeae2591ad0a2411a2e96656d76",
     "portrait": "assets/catalog/portrait-03.webp",
     "works": [
       {
@@ -121,6 +124,7 @@ const ARTISTS = [
   },
   {
     "name": "김지혜",
+    "cardUrl": "https://app.ttogttog.net/4923ec0abb8ee708b3ce817239408dfb",
     "portrait": "assets/catalog/portrait-04.webp",
     "works": [
       {
@@ -161,6 +165,7 @@ const ARTISTS = [
   },
   {
     "name": "김희범",
+    "cardUrl": "https://app.ttogttog.net/4f2614f9bf885375988ff04a4213c32b",
     "portrait": "assets/catalog/portrait-05.webp",
     "works": [
       {
@@ -200,6 +205,7 @@ const ARTISTS = [
   },
   {
     "name": "류희주",
+    "cardUrl": "https://app.ttogttog.net/4588863fc6e526daac70901a06d93a63",
     "portrait": "assets/catalog/portrait-06.webp",
     "works": [
       {
@@ -240,6 +246,7 @@ const ARTISTS = [
   },
   {
     "name": "배경한",
+    "cardUrl": "https://app.ttogttog.net/4c6bf38c96ffb5438a9b82c4adc159fd",
     "portrait": "assets/catalog/portrait-07.webp",
     "works": [
       {
@@ -285,6 +292,7 @@ const ARTISTS = [
   },
   {
     "name": "배진우",
+    "cardUrl": "https://app.ttogttog.net/44a9a452f12fa080b6d7e29fe85686a9",
     "portrait": "assets/catalog/portrait-08.webp",
     "works": [
       {
@@ -340,6 +348,7 @@ const ARTISTS = [
   },
   {
     "name": "송현채",
+    "cardUrl": "https://app.ttogttog.net/43ea2815e669168986df2e71c89b4d3d",
     "portrait": "assets/catalog/portrait-09.webp",
     "works": [
       {
@@ -391,6 +400,7 @@ const ARTISTS = [
   },
   {
     "name": "이동엽",
+    "cardUrl": "https://app.ttogttog.net/40ed4ed92d1ffe8ba1fc243c1aaed708",
     "portrait": "assets/catalog/portrait-10.webp",
     "works": [
       {
@@ -438,6 +448,7 @@ const ARTISTS = [
   },
   {
     "name": "이주연",
+    "cardUrl": "https://app.ttogttog.net/46fe55bc80dd0509ac38bfbd8ca55fce",
     "portrait": "assets/catalog/portrait-11.webp",
     "works": [
       {
@@ -478,6 +489,7 @@ const ARTISTS = [
   },
   {
     "name": "정수비",
+    "cardUrl": "https://app.ttogttog.net/4b20bf1f90502f9899e385a55be5d6d1",
     "portrait": "assets/catalog/portrait-12.webp",
     "works": [
       {
@@ -519,6 +531,7 @@ const ARTISTS = [
   },
   {
     "name": "허선우",
+    "cardUrl": "https://app.ttogttog.net/406c3b4d64931849bcea4cffde1979a4",
     "portrait": "assets/catalog/portrait-13.webp",
     "works": [
       {
@@ -564,6 +577,7 @@ const ARTISTS = [
   },
   {
     "name": "황주원",
+    "cardUrl": "https://app.ttogttog.net/4fdb714273f2f6b7a38e0d9904cffbec",
     "portrait": "assets/catalog/portrait-14.webp",
     "works": [
       {

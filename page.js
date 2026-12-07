@@ -29,21 +29,18 @@ function cardAddress(artist) {
 function cardLink(artist) {
   const url = cardAddress(artist);
   if (!url) return '';
-  return `<a class="cardlink" href="${url}" target="_blank" rel="noopener" aria-label="${escapeText(artist.name)} 디지털 명함 보기 (새 창)">디지털 명함 보기</a>`;
+  return `<a class="cardlink" href="${url}" data-card-name="${escapeText(artist.name)}" aria-haspopup="dialog" aria-label="${escapeText(artist.name)} 디지털 명함 보기">디지털 명함 보기</a>`;
 }
 function profileCard(artist) {
   const url = cardAddress(artist);
   const name = escapeText(artist.name);
-  const label = name + ' 작가 명함 ' + (url ? '보기 (새 창)' : '미등록');
-  const actionText = '<span class="profile-action-text">작가 명함 보기</span>';
-  const action = url
-    ? `<a class="profile-card-action" href="${url}" target="_blank" rel="noopener" aria-label="${label}">${actionText}</a>`
-    : `<span class="profile-card-action" role="link" aria-disabled="true" aria-label="${label}">${actionText}</span>`;
-  return `<div class="profile-card${url ? '' : ' unavailable'}">
+  const tag = url ? 'a' : 'div';
+  const attrs = url ? `href="${url}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기"` : '';
+  return `<${tag} class="profile-card${url ? '' : ' unavailable'}" ${attrs}>
     <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
       <div><h1 class="detailtitle">${name}</h1>
       ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
-    </div>${action}</div>`;
+    </div>${url ? '<span class="profile-card-action"><span class="profile-action-text">작가 명함 보기</span></span>' : ''}</${tag}>`;
 }
 function workInfo(work) {
   const fields = [['제작 연도', work.year], ['규격', work.size], ['재료', work.material]];
@@ -153,6 +150,26 @@ function detailWork(artist, work) {
     ${work.body ? `<p class="detailCopy">${escapeText(work.body)}</p>` : ''}
     ${supplemental}${contributors.map(cardLink).join('')}</div></div>`;
 }
+const cardDialog = $('#card-dialog');
+const closeCard = cardDialog.querySelector('button');
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-card-name]');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (cardDialog.open) return;
+  const frame = document.createElement('iframe');
+  frame.title = link.dataset.cardName + ' 디지털 명함';
+  frame.src = link.href;
+  cardDialog.setAttribute('aria-label', frame.title);
+  cardDialog.append(frame);
+  cardDialog.showModal();
+  closeCard.focus({preventScroll:true});
+});
+closeCard.addEventListener('click', () => cardDialog.close());
+cardDialog.addEventListener('close', () => cardDialog.querySelector('iframe')?.remove());
+cardDialog.addEventListener('click', event => {
+  if (event.target === cardDialog) cardDialog.close();
+});
 let current='',positions=new Map;
 const panePositions = new Map();
 const splitProfile = matchMedia('(min-width: 900px) and (min-height: 520px)');
@@ -161,6 +178,7 @@ function active(key){document.querySelectorAll('nav a').forEach(a=>{let on=a.has
 history.scrollRestoration='manual';
 let restoring=false;addEventListener('scroll',()=>{if(!restoring&&current)positions.set(current,scrollY);if(!home.hidden)active(currentSection())},{passive:true});
 function route(back=false){
+  if (cardDialog.open) cardDialog.close();
   const previous=current;
   const previousPane=details.querySelector('.artist-works');
   if(previousPane && splitProfile.matches) panePositions.set(previous, previousPane.scrollTop);
