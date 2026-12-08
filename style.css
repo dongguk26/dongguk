@@ -57,6 +57,13 @@
 .artist-detail .piece img{width:auto;height:auto;max-width:100%;max-height:min(64svh,560px);object-fit:contain}
 .artist-works:focus:not(:focus-visible){outline:none}
 @media(min-width:900px) and (min-height:520px){
+ .profile-card{height:auto;min-height:193px;padding-block:25px 12px;justify-content:space-between;gap:14px}
+ .profile-card::before{content:none}
+ .profile-identity{margin-bottom:0}
+ .profile-identity .avatar{width:clamp(52px,calc(45cqw - 87px),86px)}
+ .profile-card-action{margin:0 clamp(12px,4.65cqw,21px) 0 0;padding:0 1px 0 6px;min-height:44px;gap:8px;font-size:15px}
+ .profile-card-action::before{width:18px;height:18px}
+ .profile-card-action::after{width:8px;height:8px;margin-right:0}
  body.artist-view{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
  body.artist-view>footer{display:none}
  body.artist-view main{min-height:0}
