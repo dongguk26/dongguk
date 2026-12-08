@@ -254,3 +254,28 @@ body:has(#artist-options[open]){overflow:hidden}
 .artist-options-panel a[hidden]{display:none}
 .artist-options-panel a:hover{background:#f6f6f4}
 .options-close{position:absolute;right:8px;top:8px;width:44px;height:44px;background:none;border:0;font-size:24px}
+
+.faculty-list a[data-card-name] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.journal-gallery {
+  --photo-gap: clamp(6px, .8vw, 12px);
+  display: grid;
+  gap: var(--photo-gap);
+  margin-bottom: 24px;
+}
+.journal-pair, .journal-studio, .journal-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--photo-gap);
+}
+.journal-columns { grid-template-columns: 230fr 253fr; }
+.journal-stack { display: flex; flex-direction: column; gap: var(--photo-gap); }
+.journal-photo { padding: 0; width: 100%; background: transparent; }
+.journal-photo img { display: block; width: 100%; height: auto; }
+.journal-pair .journal-photo img { height: 100%; object-fit: cover; }
+@media (max-width: 767px) {
+  .journal-studio, .journal-gallery > .journal-pair { grid-template-columns: 1fr; }
+}

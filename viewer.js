@@ -61,7 +61,7 @@ const artworkViewer = (() => {
     picture.alt = img.alt;
     picture.removeAttribute('style');
     fit = 0; zoom = 1; x = 0; y = 0;
-    picture.src = img.currentSrc || img.src;
+    picture.src = button.dataset.fullSrc || img.currentSrc || img.src;
     dialog.showModal();
     closeButton.focus({preventScroll:true});
     measure();
@@ -91,7 +91,11 @@ const artworkViewer = (() => {
     } else dismiss();
   }
 
-  function buttons() { return document.querySelectorAll('#details button.view-art'); }
+  function buttons() {
+    const details = document.querySelector('#details');
+    const section = details.hidden ? document.querySelector('#journal') : details;
+    return section.querySelectorAll('button.view-art');
+  }
 
   function syncHistory() {
     const index = history.state?.artworkViewer;
@@ -102,7 +106,7 @@ const artworkViewer = (() => {
   }
 
   document.addEventListener('click', event => {
-    const button = event.target.closest('#details button.view-art');
+    const button = event.target.closest('#details button.view-art, #journal button.view-art');
     if (!button || dialog.open) return;
     history.pushState({artworkViewer:Array.from(buttons()).indexOf(button)}, '', location.href);
     show(button);
