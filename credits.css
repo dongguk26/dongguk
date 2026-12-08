@@ -47,20 +47,29 @@
   justify-content: flex-start;
   flex-wrap: wrap;
   text-align: left;
-  gap: clamp(12px, 1.5vw, 22px);
+  gap: clamp(15.6px, 1.95vw, 28.6px);
   --sponsor-padding: clamp(52px, 4vw, 57px);
   --divider-space: calc((30px + var(--sponsor-padding)) / 2);
   margin-block-start: var(--divider-space);
   padding-block: var(--divider-space) var(--sponsor-padding);
   color: #40423a;
-  font-size: calc(var(--credit-font-size) * 1.131);
+  font-size: calc(var(--credit-font-size) * 1.131 * 1.3);
   line-height: 1.45;
   letter-spacing: -.025em;
 }
 
+.sponsor-name {
+  color: #006adc;
+  white-space: nowrap;
+  -webkit-text-emphasis: filled dot;
+  text-emphasis: filled dot;
+  -webkit-text-emphasis-position: over;
+  text-emphasis-position: over right;
+}
+
 .people-section .sponsor img {
   flex: none;
-  width: clamp(114.4px, 11.7vw, 156px);
+  width: clamp(148.72px, 15.21vw, 202.8px);
 }
 
 @media (max-width: 767px) {
@@ -73,6 +82,6 @@
 
 @media (max-width: 359px) {
   .people-section { --credit-font-size: 17px; }
-  .people-section .sponsor { gap: 8px; }
-  .people-section .sponsor img { width: 106.6px; }
+  .people-section .sponsor { gap: 10.4px; }
+  .people-section .sponsor img { width: 138.58px; }
 }
