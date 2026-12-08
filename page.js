@@ -207,7 +207,23 @@ const splitProfile = matchMedia('(min-width: 900px) and (min-height: 520px)');
 function currentSection(){let pos=window.scrollY+Math.min(window.innerHeight*.33,220);let id='home';for(let key of sectionIds){const el=document.getElementById(key);if(el.getBoundingClientRect().top+window.scrollY<=pos)id=key}if(window.scrollY>0&&Math.ceil(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-1)id='journal';return id}
 function active(key){document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+key;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
 history.scrollRestoration='manual';
-let restoring=false;addEventListener('scroll',()=>{if(!restoring&&current)positions.set(current,scrollY);if(!home.hidden)active(currentSection())},{passive:true});
+let restoring = false;
+let selectedSection = null;
+function atSelectedSection() {
+  if (!selectedSection) return false;
+  const page = document.scrollingElement;
+  const top = document.getElementById(selectedSection).getBoundingClientRect().top + scrollY;
+  const padding = parseFloat(getComputedStyle(page).scrollPaddingTop) || 0;
+  const destination = Math.max(0, Math.min(top - padding, page.scrollHeight - page.clientHeight));
+  return Math.abs(scrollY - destination) <= 2;
+}
+addEventListener('scroll', () => {
+  if (restoring) return;
+  if (current) positions.set(current, scrollY);
+  if (home.hidden || atSelectedSection()) return;
+  selectedSection = null;
+  active(currentSection());
+}, {passive:true});
 function route(back=false){
   if (artistOptions.open) artistOptions.close();
   if (cardDialog.open) cardDialog.close();
@@ -223,6 +239,7 @@ function route(back=false){
   const venue=venueIds.includes(k);
   if(!d&&!venue&&!sectionIds.includes(k))k='home';
   restoring=true;
+  selectedSection=null;
   current=k;
   document.body.classList.toggle('artist-view',d && !work);
   home.hidden=d;
@@ -241,6 +258,14 @@ function route(back=false){
     if(back&&positions.has(k))scrollTo(0,positions.get(k));
     else if(!d&&k!=='home')document.getElementById(k).scrollIntoView();
     else scrollTo(0,0);
+    if (!d && !venue) {
+      // Short end sections can share a scroll position when the page reaches its bottom.
+      selectedSection = k;
+      if (back && !atSelectedSection()) {
+        selectedSection = null;
+        active(currentSection());
+      }
+    }
     restoring=false;
     const pane=details.querySelector('.artist-works');
     if(pane && splitProfile.matches){
