@@ -1,6 +1,7 @@
 © 2017-2023 Adobe (http://www.adobe.com/).
 Source font: Noto Serif KR, Adobe and contributors.
 Modified font: Exhibition Foreword Regular, a static 400-weight subset containing the published foreword.
+Modified font: Exhibition Credits Regular, a static 400-weight subset containing the faculty names.
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
