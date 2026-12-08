@@ -28,8 +28,19 @@
 }
 
 @media (max-width: 767px) {
-  .faculty-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .faculty-list li { --name-card-width: min(100cqw, 495px); }
+  .people-section {
+    container-type: inline-size;
+    --faculty-name-size: clamp(17px, calc(min(100cqw, 495px) * .0565), 30px);
+  }
+  .people-section h2 {
+    font-size: calc(var(--faculty-name-size) * 1.3);
+    font-weight: 700;
+  }
+  .faculty-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-block-start: 16px;
+  }
+  .faculty-list li { font-size: var(--faculty-name-size); }
 }
 
 .people-section .sponsor {
