@@ -26,10 +26,15 @@ function cardAddress(artist) {
     return '';
   }
 }
-function cardLink(artist) {
+function workArtistCard(artist, isTeam) {
   const url = cardAddress(artist);
-  if (!url) return '';
-  return `<a class="cardlink" href="${url}" data-card-name="${escapeText(artist.name)}" aria-haspopup="dialog" aria-label="${escapeText(artist.name)} 디지털 명함 보기">디지털 명함 보기</a>`;
+  const name = escapeText(artist.name);
+  const portrait = image(artist.portraitThumb || artist.portrait, 'avatar', '');
+  const motto = !isTeam && artist.motto ? `<span class="work-motto">${escapeText(artist.motto)}</span>` : '';
+  const content = `${portrait}<span><strong>${name}</strong>${motto}</span>`;
+  return url
+    ? `<a class="work-profile" href="${url}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기">${content}</a>`
+    : `<div class="work-profile">${content}</div>`;
 }
 function profileCard(artist) {
   const url = cardAddress(artist);
@@ -78,7 +83,7 @@ const titleOrder = new Intl.Collator('ko', {numeric:true, sensitivity:'base'});
 railItems.sort((a,b) => titleOrder.compare(a.work.title,b.work.title));
 function tile({ artistIndex, workIndex, work, src, creator }, duplicate) {
   const description = duplicate ? 'aria-hidden="true" tabindex="-1"' :
-    `aria-label="${escapeText(creator)} · ${escapeText(work.title)} 크게 보기"`;
+    `aria-label="${escapeText(creator)} · ${escapeText(work.title)} 상세 보기"`;
   return `<a href="${workPath(artistIndex, workIndex)}" ${description} style="--focal:${escapeText(work.railFocus || '50% 50%')}">${image(src, '', duplicate ? '' : work.title, true)}</a>`;
 }
 rail.innerHTML = railItems.map(entry => tile(entry, false)).join('') +
@@ -140,15 +145,20 @@ function detailWork(artist, work) {
   const main = viewArtwork(image(pictures[0], 'full main-plate', work.title, false, work.dimensions), work.title, 'main-view');
   const supplemental = pictures.slice(1).map((src,i) =>
     viewArtwork(image(src, 'full support-plate', work.title + ' · 추가 도판 ' + (i+1), true), work.title + ' · 추가 도판 ' + (i+1), 'extra-view')).join('');
-  const contributors = work.sharedId ? ARTISTS.filter(person => person.works.some(item => item.sharedId === work.sharedId)) : [artist];
-  const profiles = contributors.map(person => `<a class="artistlink" href="${profilePath(ARTISTS.indexOf(person))}" aria-label="${escapeText(person.name)} 작가 프로필 보기">
-    ${image(person.portraitThumb || person.portrait, 'avatar', '')}<span>${escapeText(person.name)}</span></a>`).join('');
+  const contributors = work.sharedId
+    ? ARTISTS.filter(person => person.works.some(item => item.sharedId === work.sharedId))
+    : work.team ? ARTISTS.filter(person => person.works.some(item => item.team === work.team)) : [artist];
+  const isTeam = Boolean(work.team) || contributors.length > 1;
+  const profiles = contributors.map(person => workArtistCard(person, isTeam)).join('');
+  const description = work.body || work.summary;
+  const info = work.team && !work.sharedId && !work.credit ? {...work, credit: artist.name} : work;
   return `<div class="detail workdetail"><a class="back" href="#artists">참여 작가·작품으로</a>
-    <h1 class="detailtitle">${title}</h1>
-    <figure class="work-plate">${main}<figcaption class="work-artists${contributors.length > 1 ? ' multiple' : ''}">${profiles}</figcaption></figure>
-    <div class="work-caption">${workInfo(work)}
-    ${work.body ? `<p class="detailCopy">${escapeText(work.body)}</p>` : ''}
-    ${supplemental}${contributors.map(cardLink).join('')}</div></div>`;
+    ${main}
+    <div class="work-caption"><h1 class="detailtitle">${title}</h1>${workInfo(info)}
+      ${description ? `<p class="detailCopy">${escapeText(description)}</p>` : ''}
+    </div>
+    <div class="work-artists${isTeam ? ' multiple' : ''}" role="group" aria-label="${isTeam ? '참여 팀원' : '참여 작가'}">${profiles}</div>
+    ${supplemental}</div>`;
 }
 const cardDialog = $('#card-dialog');
 const closeCard = cardDialog.querySelector('button');
@@ -235,7 +245,7 @@ document.addEventListener('click',event=>{
   event.preventDefault();
   positions.set(current,scrollY);
   if(!home.hidden && link.closest('#artists'))positions.set('artists',scrollY);
-  const returning=link.classList.contains('back') || (link.classList.contains('artistlink') && current.startsWith('work/'));
+  const returning=link.classList.contains('back');
   if(link.hash!==location.hash)history.pushState(null,'',link.hash);
   route(returning);
 });
