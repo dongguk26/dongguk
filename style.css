@@ -22,7 +22,8 @@
 }
 .card-portrait img{display:block;width:100%;height:100%;object-fit:cover}
 .cardbio strong,.card-motto{position:absolute;left:6.85cqw}
-.cardbio strong{top:3.7cqw;right:33cqw;font-size:clamp(17px,5.65cqw,30px);font-weight:600;line-height:1.25;letter-spacing:-.035em}
+.cardbio strong{top:3.7cqw;right:33cqw}
+.cardbio strong,.faculty-list li{font-size:clamp(17px,calc(var(--name-card-width,100cqw) * .0565),30px);font-weight:600;line-height:1.25;letter-spacing:-.035em}
 .card-motto{top:14.4cqw;right:6.85cqw;font-size:clamp(14px,4.04cqw,20px);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#454940}
 @media(max-width:359px){.card-motto{font-size:clamp(12px,4.35cqw,14px)}}
 .profile-sidebar{container-type:inline-size}
