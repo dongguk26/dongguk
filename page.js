@@ -26,23 +26,27 @@ function cardAddress(artist) {
     return '';
   }
 }
-function workArtistCard(artist, isTeam) {
+function profileContents(artist, {isWork = false, isTeam = false, action = ''} = {}) {
   const name = escapeText(artist.name);
   const portrait = image(artist.portraitThumb || artist.portrait, 'avatar', '');
-  const motto = !isTeam && artist.motto ? `<span class="work-motto">${escapeText(artist.motto)}</span>` : '';
-  const content = `${portrait}<span><strong>${name}</strong>${motto}</span>`;
-  return `<button type="button" class="work-profile" data-artist-index="${ARTISTS.indexOf(artist)}" aria-haspopup="dialog" aria-label="${name} 작가 보기">${content}</button>`;
+  const wrapper = isWork ? 'span' : 'div';
+  const heading = isWork ? `<strong class="profile-name">${name}</strong>`
+    : `<h1 class="profile-name detailtitle">${name}</h1>`;
+  const motto = artist.motto && !isTeam ? `<span class="profile-motto">${escapeText(artist.motto)}</span>` : '';
+  return `<${wrapper} class="profile-identity">${portrait}
+    <${wrapper} class="profile-copy">${heading}${motto}</${wrapper}></${wrapper}>
+    ${action ? `<span class="profile-card-action"><span class="profile-action-text">${action}</span></span>` : ''}`;
+}
+function workArtistCard(artist, isTeam) {
+  const action = cardAddress(artist) ? '작가·명함 보기' : '작가 보기';
+  return `<button type="button" class="profile-card work-profile" data-artist-index="${ARTISTS.indexOf(artist)}" aria-haspopup="dialog" aria-label="${escapeText(artist.name)} ${action}">${profileContents(artist, {isWork:true, isTeam, action})}</button>`;
 }
 function profileCard(artist) {
   const url = cardAddress(artist);
   const name = escapeText(artist.name);
   const tag = url ? 'a' : 'div';
   const attrs = url ? `href="${escapeText(url)}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기"` : '';
-  return `<${tag} class="profile-card${url ? '' : ' unavailable'}" ${attrs}>
-    <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
-      <div><h1 class="detailtitle">${name}</h1>
-      ${artist.motto ? `<div class="profile-motto"><p>${escapeText(artist.motto)}</p></div>` : ''}</div>
-    </div>${url ? '<span class="profile-card-action"><span class="profile-action-text">작가 명함 보기</span></span>' : ''}</${tag}>`;
+  return `<${tag} class="profile-card" ${attrs}>${profileContents(artist, {action:url ? '작가 명함 보기' : ''})}</${tag}>`;
 }
 function workInfo(work) {
   const fields = [['제작 연도', work.year], ['규격', work.size], ['재료', work.material]];
