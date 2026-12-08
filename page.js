@@ -21,26 +21,23 @@ function thumbnail(work) {
 function cardAddress(artist) {
   try {
     const url = new URL(artist.cardUrl);
-    return ['http:', 'https:'].includes(url.protocol) ? escapeText(url.href) : '';
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch {
     return '';
   }
 }
 function workArtistCard(artist, isTeam) {
-  const url = cardAddress(artist);
   const name = escapeText(artist.name);
   const portrait = image(artist.portraitThumb || artist.portrait, 'avatar', '');
   const motto = !isTeam && artist.motto ? `<span class="work-motto">${escapeText(artist.motto)}</span>` : '';
   const content = `${portrait}<span><strong>${name}</strong>${motto}</span>`;
-  return url
-    ? `<a class="work-profile" href="${url}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기">${content}</a>`
-    : `<div class="work-profile">${content}</div>`;
+  return `<button type="button" class="work-profile" data-artist-index="${ARTISTS.indexOf(artist)}" aria-haspopup="dialog" aria-label="${name} 작가 보기">${content}</button>`;
 }
 function profileCard(artist) {
   const url = cardAddress(artist);
   const name = escapeText(artist.name);
   const tag = url ? 'a' : 'div';
-  const attrs = url ? `href="${url}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기"` : '';
+  const attrs = url ? `href="${escapeText(url)}" data-card-name="${name}" aria-haspopup="dialog" aria-label="${name} 작가 명함 보기"` : '';
   return `<${tag} class="profile-card${url ? '' : ' unavailable'}" ${attrs}>
     <div class="profile-identity">${image(artist.portraitThumb || artist.portrait, 'avatar', '')}
       <div><h1 class="detailtitle">${name}</h1>
@@ -135,16 +132,13 @@ function detailArtist(artist, artistIndex) {
       <h2><a href="${link}">${title}</a></h2>${workInfo(work)}${work.summary ? `<p class="work-summary">${escapeText(work.summary)}</p>` : ''}</article>`;
   }).join('');
   return `<div class="detail artist-detail"><aside class="profile-sidebar">
-    <a class="back" href="#artists">참여 작가·작품으로</a>
+    <a class="back" href="#artists">작가·작품으로</a>
     ${profileCard(artist)}${artist.bio ? `<p class="artist-bio">${escapeText(artist.bio)}</p>` : ''}</aside>
     <div class="works-viewport"><section class="artist-works" tabindex="0" aria-label="${escapeText(artist.name)} 작가의 작품">${works}</section></div></div>`;
 }
 function detailWork(artist, work) {
-  const pictures = [...new Set([work.src, ...(work.images || [])].filter(Boolean))];
   const title = escapeText(work.title);
-  const main = viewArtwork(image(pictures[0], 'full main-plate', work.title, false, work.dimensions), work.title, 'main-view');
-  const supplemental = pictures.slice(1).map((src,i) =>
-    viewArtwork(image(src, 'full support-plate', work.title + ' · 추가 도판 ' + (i+1), true), work.title + ' · 추가 도판 ' + (i+1), 'extra-view')).join('');
+  const main = viewArtwork(image(cover(work), 'full main-plate', work.title, false, work.dimensions), work.title, 'main-view');
   const contributors = work.sharedId
     ? ARTISTS.filter(person => person.works.some(item => item.sharedId === work.sharedId))
     : work.team ? ARTISTS.filter(person => person.works.some(item => item.team === work.team)) : [artist];
@@ -152,14 +146,40 @@ function detailWork(artist, work) {
   const profiles = contributors.map(person => workArtistCard(person, isTeam)).join('');
   const description = work.body || work.summary;
   const info = work.team && !work.sharedId && !work.credit ? {...work, credit: artist.name} : work;
-  return `<div class="detail workdetail"><a class="back" href="#artists">참여 작가·작품으로</a>
+  return `<div class="detail workdetail"><a class="back" href="#artists">작가·작품으로</a>
     ${main}
     <div class="work-caption"><h1 class="detailtitle">${title}</h1>${workInfo(info)}
       ${description ? `<p class="detailCopy">${escapeText(description)}</p>` : ''}
     </div>
-    <div class="work-artists${isTeam ? ' multiple' : ''}" role="group" aria-label="${isTeam ? '참여 팀원' : '참여 작가'}">${profiles}</div>
-    ${supplemental}</div>`;
+    <div class="work-artists${isTeam ? ' multiple' : ''}" role="group" aria-label="${isTeam ? '참여 팀원' : '참여 작가'}">${profiles}</div></div>`;
 }
+const artistOptions = $('#artist-options');
+const optionsName = $('#artist-options-name');
+const otherWorks = artistOptions.querySelector('.other-works');
+const digitalCard = artistOptions.querySelector('.digital-card');
+details.addEventListener('click', event => {
+  const profile = event.target.closest('button.work-profile');
+  if (!profile) return;
+  const index = Number(profile.dataset.artistIndex);
+  const artist = ARTISTS[index];
+  optionsName.textContent = artist.name;
+  otherWorks.href = profilePath(index);
+  const url = cardAddress(artist);
+  digitalCard.hidden = !url;
+  if (url) {
+    digitalCard.href = url;
+    digitalCard.dataset.cardName = artist.name;
+  } else {
+    digitalCard.removeAttribute('href');
+    delete digitalCard.dataset.cardName;
+  }
+  artistOptions.showModal();
+  otherWorks.focus({preventScroll:true});
+});
+artistOptions.querySelector('.options-close').addEventListener('click', () => artistOptions.close());
+artistOptions.addEventListener('click', event => {
+  if (event.target === artistOptions) artistOptions.close();
+});
 const cardDialog = $('#card-dialog');
 const closeCard = cardDialog.querySelector('button');
 document.addEventListener('click', event => {
@@ -167,6 +187,7 @@ document.addEventListener('click', event => {
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (cardDialog.open) return;
+  if (artistOptions.open) artistOptions.close();
   const frame = document.createElement('iframe');
   frame.title = link.dataset.cardName + ' 디지털 명함';
   frame.src = link.href;
@@ -188,6 +209,7 @@ function active(key){document.querySelectorAll('nav a').forEach(a=>{let on=a.has
 history.scrollRestoration='manual';
 let restoring=false;addEventListener('scroll',()=>{if(!restoring&&current)positions.set(current,scrollY);if(!home.hidden)active(currentSection())},{passive:true});
 function route(back=false){
+  if (artistOptions.open) artistOptions.close();
   if (cardDialog.open) cardDialog.close();
   const previous=current;
   const previousPane=details.querySelector('.artist-works');
