@@ -13,6 +13,10 @@
   list-style: none;
 }
 
+.people-section .faculty-list + h2 {
+  margin-block-start: clamp(32px, 4vw, 56px);
+}
+
 /* Use the width of an artist card in the matching gallery layout. */
 @media (min-width: 768px) {
   @container (min-width: 684px) {
