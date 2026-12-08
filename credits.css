@@ -33,7 +33,10 @@
   flex-wrap: wrap;
   text-align: left;
   gap: clamp(12px, 1.5vw, 22px);
-  padding-block: clamp(52px, 4vw, 57px);
+  --sponsor-padding: clamp(52px, 4vw, 57px);
+  --divider-space: calc((30px + var(--sponsor-padding)) / 2);
+  margin-block-start: var(--divider-space);
+  padding-block: var(--divider-space) var(--sponsor-padding);
   color: #40423a;
   font-size: calc(var(--credit-font-size) * 1.131);
   line-height: 1.45;
@@ -46,7 +49,7 @@
 }
 
 @media (max-width: 767px) {
-  .people-section .sponsor { padding-block: 38px; }
+  .people-section .sponsor { --sponsor-padding: 38px; }
 }
 
 @media (max-width: 540px) {
