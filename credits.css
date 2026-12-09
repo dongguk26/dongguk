@@ -30,10 +30,9 @@
 @media (max-width: 767px) {
   .people-section {
     container-type: inline-size;
-    --faculty-name-size: clamp(17px, calc(min(100cqw, 495px) * .0565), 30px);
+    --faculty-name-size: clamp(17px, calc(min(100cqw, 495px) * .0565), calc(var(--section-title-size) / 1.3));
   }
   .people-section h2 {
-    font-size: calc(var(--faculty-name-size) * 1.3);
     font-weight: 700;
   }
   .faculty-list {

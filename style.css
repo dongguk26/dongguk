@@ -157,7 +157,9 @@
 .ex-art{grid-area:2/1}.ex-title{grid-area:2/2;padding:0}.ex-title img{width:100%;max-width:195px}
 .ex-dates{grid-area:3/1/4/3;padding-top:12px;gap:4px 30px;font-size:15px}
 .ex-foreword{grid-template-columns:1fr;gap:20px}
-.ex-foreword p{font-size:16px}
+#homeView{--section-title-size:25px}
+#homeView h2{font-size:var(--section-title-size)}
+.ex-foreword p{font-size:15.5px}
 .foreword-lead{font-size:18px}}
 
 
