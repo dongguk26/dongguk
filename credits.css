@@ -95,6 +95,14 @@
 
 @media (max-width: 767px) {
   .people-section .sponsor { --sponsor-padding: 38px; }
+  .sponsor-link {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .sponsor-link > span::before { content: none; }
 }
 
 @media (max-width: 540px) {
@@ -104,5 +112,6 @@
 @media (max-width: 359px) {
   .people-section { --credit-font-size: 17px; }
   .people-section .sponsor { --sponsor-gap: 10.4px; }
+  .sponsor-link > span { font-size: min(1em, 7.5vw); }
   .people-section .sponsor img { width: 138.58px; }
 }

@@ -150,7 +150,10 @@
 }
 @media(max-width:767px){
 .ex-cover{grid-template-columns:1.23fr 1fr;grid-template-rows:auto auto auto;gap:17px 18px;padding-block:24px 26px}
-.ex-school{grid-area:1/1/2/3;padding:0}.ex-school strong{display:inline}
+.ex-school{grid-area:1/1/2/3;padding:0}
+.show-stop dl{column-gap:8px}
+.stop-info .hours-space{display:none}
+.stop-info .venue-floor{white-space:nowrap}
 .ex-art{grid-area:2/1}.ex-title{grid-area:2/2;padding:0}.ex-title img{width:100%;max-width:195px}
 .ex-dates{grid-area:3/1/4/3;padding-top:12px;gap:4px 30px;font-size:15px}
 .ex-foreword{grid-template-columns:1fr;gap:20px}}
