@@ -39,6 +39,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-block-start: 16px;
   }
+  #people-title + .faculty-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: min(16px, 2.5cqw);
+  }
   .faculty-list li { font-size: var(--faculty-name-size); }
 }
 
