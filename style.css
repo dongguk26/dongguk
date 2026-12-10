@@ -249,7 +249,8 @@ html:has(#art-viewer[open]){overflow:hidden}
 body:has(#card-dialog[open]) { overflow: hidden; }
 .card-tools { display: flex; justify-content: flex-end; padding: 2px 6px; }
 .card-tools button { width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; }
-#card-dialog iframe { flex: 1; min-height: 0; width: 100%; border: 0; }
+/* The card provider falls back to a 300×150 frame at widths just above 480px. */
+#card-dialog iframe { flex: 1; min-height: 0; width: min(100%, 460px); align-self: center; border: 0; }
 @media (max-width: 540px) {
   #card-dialog { width: 100%; }
   .card-tools { padding-top: env(safe-area-inset-top, 0px); }
