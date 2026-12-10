@@ -290,3 +290,28 @@ body:has(#artist-options[open]){overflow:hidden}
 @media (max-width: 767px) {
   .journal-studio, .journal-gallery > .journal-pair { grid-template-columns: 1fr; }
 }
+
+.ex-dates { container-type: inline-size; column-gap: clamp(12px, 4%, 28px); }
+.ex-dates a { white-space: nowrap; flex: none; font-size: min(1em, clamp(14px, 4.35cqw, 16px)); }
+.ex-dates .day { font-size: .75em; font-weight: 400; color: #555b50; }
+@container (max-width: 350px) {
+  .ex-dates a { gap: .3em; }
+}
+.rail-heading { display: flex; align-items: center; justify-content: space-between; }
+#rail-mode {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 0 2px 0 10px; border: 0; background: transparent;
+  font-size: 16px; font-weight: 600; white-space: nowrap;
+}
+#rail-mode:hover span { text-decoration: underline; text-underline-offset: 4px; }
+#rail-mode:not(.show-strip) .strip-icon, #rail-mode.show-strip .grid-icon,
+.rail.is-grid a[aria-hidden="true"] { display: none; }
+.rail.is-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, .8vw, 12px); overflow: visible;
+}
+.rail.is-grid a { min-width: 0; }
+@media (max-width: 767px) {
+  .rail.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #rail-mode { font-size: 15px; }
+}

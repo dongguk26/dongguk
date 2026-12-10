@@ -94,11 +94,23 @@ rail.parentElement.hidden = railItems.length === 0;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let visible=false, hovering=false, touching=false, resumeAfter=0;
 let lastFrame=0, remainder=0;
+const railMode = $('#rail-mode');
+let stripPosition = 0;
+railMode.addEventListener('click', () => {
+  const grid = !rail.classList.contains('is-grid');
+  if (grid) stripPosition = rail.scrollLeft;
+  rail.classList.toggle('is-grid', grid);
+  railMode.classList.toggle('show-strip', grid);
+  railMode.querySelector('span').textContent = grid ? '연속보기' : '모아보기';
+  rail.tabIndex = grid ? -1 : 0;
+  rail.scrollLeft = grid ? 0 : stripPosition;
+  resumeAfter = 0;
+});
 
 function tick(time){
   const elapsed=lastFrame ? Math.min(time-lastFrame,64) : 0;
   lastFrame=time;
-  if(railItems.length>1 && visible && !home.hidden && !document.hidden && !reducedMotion.matches &&
+  if(!rail.classList.contains('is-grid') && railItems.length>1 && visible && !home.hidden && !document.hidden && !reducedMotion.matches &&
      !hovering && !touching && !rail.contains(document.activeElement) && time>=resumeAfter){
     const period=rail.children[railItems.length].offsetLeft-rail.children[0].offsetLeft;
     remainder+=elapsed*0.024;
