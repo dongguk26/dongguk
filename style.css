@@ -101,13 +101,13 @@
 .ex-school strong{display:block;font-weight:600}
 .ex-title{grid-area:2/2;align-self:center;padding-block:20px}
 .ex-title img{width:clamp(185px,21vw,315px);height:auto;mix-blend-mode:multiply}
-.ex-dates{grid-area:3/2;border-top:1px solid #eeeeeb;padding-top:13px;display:flex;flex-wrap:wrap;gap:3px 40px;align-items:baseline;font-size:16px}
+.ex-dates{grid-area:3/2;border-top:1px solid #eeeeeb;padding-top:13px;display:flex;flex-wrap:wrap;gap:3px min(40px,10%);align-items:baseline;font-size:16px}
 .ex-dates a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;position:relative;width:max-content;text-decoration:none}
 .ex-dates a::after{content:"";position:absolute;inset-inline:0;top:calc(50% + .65em);border-bottom:1px solid #878579}
 .ex-dates a:hover::after,.ex-dates a:focus-visible::after{border-color:currentColor}
 .show-stop:target{outline:1px solid #ada392;outline-offset:2px}.show-stop:focus-visible{outline:2px solid #185d9b;outline-offset:3px}
 .ex-dates > span{width:100%;color:#59594e;font-size:14px}
-.ex-dates b{display:inline-grid;grid-template-columns:2.65em .85em 2.65em;align-items:baseline;font-weight:600;font-variant-numeric:tabular-nums}
+.ex-dates b{display:inline-grid;grid-template-columns:max-content .85em max-content;white-space:nowrap;align-items:baseline;font-weight:600;font-variant-numeric:tabular-nums}
 .ex-dates b span{text-align:center}
 .ex-dates time:last-child{text-align:right}
 .ex-foreword,.ex-visit{border-top:1px solid var(--section-rule);padding-block:clamp(34px,5vw,72px)}
@@ -155,7 +155,7 @@
 .stop-info .hours-space{display:none}
 .stop-info .venue-floor{white-space:nowrap}
 .ex-art{grid-area:2/1}.ex-title{grid-area:2/2;padding:0}.ex-title img{width:100%;max-width:195px}
-.ex-dates{grid-area:3/1/4/3;padding-top:12px;gap:4px 30px;font-size:15px}
+.ex-dates{grid-area:3/1/4/3;padding-top:12px;gap:4px min(30px,8%);font-size:15px}
 .ex-foreword{grid-template-columns:1fr;gap:20px}
 #homeView{--section-title-size:25px}
 #homeView h2{font-size:var(--section-title-size)}
